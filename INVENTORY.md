@@ -19,6 +19,7 @@ This is an intentional-tool inventory, not a package dump.
 | mise binary | `home/packages.nix` | Home Manager common | Yes | Retain mise as the runtime/tool manager. |
 | AI/dev CLIs (`claude`, `codex`, `gemini`, `oh-my-pi`) | `config/mise/config.toml` | mise global | Yes | Keep fast-moving CLIs at `latest`; preserve only authored configuration. |
 | GitHub CLI | `home/packages.nix`; `config/gh/config.yml` | Home Manager common | Yes | Preserve portable preferences, SSH Git protocol, and aliases. Never migrate credential-bearing `hosts.yml`. |
+| 1Password CLI (`op`) | `home/packages.nix` | Home Manager common | Yes | Install the executable on every profile; keep accounts, credentials, desktop-app integration, and generated state machine-local. |
 | SSH client and agent integration | `home/common.nix`; `home/desktop.nix` | Home Manager common + desktop environment | Mostly | Manage portable GitHub host settings everywhere and expose the package-provided agent socket on laptops. Keep private keys, `known_hosts`, socket enablement, and forwarded agents machine-local. |
 | Go, Node, pnpm, Python | Repository `mise.toml` files | Each repository | Yes | Do not add language runtimes to Home Manager or global mise. |
 | uv | `config/mise/config.toml` | mise global | Yes | Keep globally as a project/tool manager; projects still declare their Python version and tools. |
