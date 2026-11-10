@@ -45,5 +45,5 @@ This is an intentional-tool inventory, not a package dump.
 
 - **Desktop portability:** desktop packages, services, and system-wide font configuration stay native-OS-owned. The CachyOS layer owns this laptop's Umbriel and Noctalia user configuration; the reusable desktop layer owns terminal, Compose, utility, and per-user font configuration.
 - **Terminal breadth:** Foot is the primary terminal and Alacritty is the authored fallback. Inactive terminal variants are not copied.
-- **mise scope:** AI CLIs, OpenCode, and uv stay global because they update rapidly. Go, Node, pnpm, and Python versions remain repository-owned.
+- **mise scope:** AI CLIs and uv stay global because they update rapidly. Go, Node, pnpm, and Python versions remain repository-owned.
 - **Excluded application state:** GitHub `hosts.yml` and GnuPG state are sensitive; generated package metadata, locks, backups, and application state are not migrated.

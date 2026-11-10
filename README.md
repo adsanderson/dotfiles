@@ -37,7 +37,7 @@ Most terminal behavior is in `home/common.nix`. `home/desktop.nix`, `home/wsl.ni
 
 ### mise
 
-`config/mise/config.toml` owns fast-moving global developer CLIs: Claude Code, Codex, Gemini CLI, OpenCode, oh-my-pi, and uv. Run `mise up` to update them. `MISE_UPGRADE_AUTO_PRUNE=false` is exported by Home Manager so old tool versions remain until an explicit `mise prune`.
+`config/mise/config.toml` owns fast-moving global developer CLIs: Claude Code, Codex, Gemini CLI, oh-my-pi, and uv. Run `mise up` to update them. `MISE_UPGRADE_AUTO_PRUNE=false` is exported by Home Manager so old tool versions remain until an explicit `mise prune`.
 
 A repository owns its language/runtime versions. Node, pnpm, Python, Go, Terraform, and project-specific tools belong in that repository's `mise.toml`, not in `home/packages.nix` or the global mise config.
 
