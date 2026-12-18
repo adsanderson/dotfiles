@@ -16,7 +16,10 @@ in {
   home.file.".XCompose".source = outOfStore "config/xcompose/XCompose";
 
   home.packages = [
-    inputs.ai-usagebar.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # Upstream 1.59.0 links libsqlite3 but its flake package omits it.
+    (inputs.ai-usagebar.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+      buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.sqlite ];
+    }))
     pkgs.nerd-fonts.jetbrains-mono
   ];
 
