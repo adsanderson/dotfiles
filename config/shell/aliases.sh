@@ -30,6 +30,19 @@ alias ic='tdl c'
 alias ix='tdl cl'
 alias icx='tdl c cl'
 
+# Yazi: `y` changes the shell to the directory Yazi exits in.
+if command -v yazi >/dev/null 2>&1; then
+  y() {
+    local tmp cwd
+    tmp="$(mktemp -t yazi-cwd.XXXXXX)"
+    command yazi "$@" --cwd-file="$tmp"
+    if IFS= read -r -d '' cwd <"$tmp"; [[ -n $cwd && $cwd != "$PWD" ]]; then
+      builtin cd -- "$cwd" || true
+    fi
+    rm -f -- "$tmp"
+  }
+fi
+
 n() {
   if (($# == 0)); then
     command nvim .

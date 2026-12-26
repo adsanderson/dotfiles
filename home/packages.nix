@@ -20,6 +20,7 @@
     starship
     tmux
     unzip
+    yazi
     zoxide
   ];
 }
